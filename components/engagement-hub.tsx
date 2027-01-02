@@ -15,10 +15,12 @@ export function EngagementHub({
   engagement,
   tr,
   onOpenPassport,
+  onOpenLeaderboard,
 }: {
   engagement: Engagement
   tr: (k: TranslationKey) => string
   onOpenPassport?: () => void
+  onOpenLeaderboard?: () => void
 }) {
   const level = getLevel(engagement.points)
   const progress = Math.round(levelProgress(engagement.points) * 100)
@@ -86,15 +88,29 @@ export function EngagementHub({
           <Progress value={challengePct} className="h-1.5" aria-label={tr('weeklyChallenge')} />
         </div>
 
-        {onOpenPassport && (
-          <button
-            type="button"
-            onClick={onOpenPassport}
-            className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-border/60 bg-background/50 py-2 text-xs font-medium text-primary transition-colors hover:bg-primary/10"
-          >
-            <IdCard className="h-3.5 w-3.5" aria-hidden="true" />
-            {tr('viewPassport')}
-          </button>
+        {(onOpenPassport || onOpenLeaderboard) && (
+          <div className="grid grid-cols-2 gap-2">
+            {onOpenLeaderboard && (
+              <button
+                type="button"
+                onClick={onOpenLeaderboard}
+                className="flex items-center justify-center gap-1.5 rounded-lg border border-border/60 bg-background/50 py-2 text-xs font-medium text-primary transition-colors hover:bg-primary/10"
+              >
+                <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
+                {tr('viewLeaderboard')}
+              </button>
+            )}
+            {onOpenPassport && (
+              <button
+                type="button"
+                onClick={onOpenPassport}
+                className="flex items-center justify-center gap-1.5 rounded-lg border border-border/60 bg-background/50 py-2 text-xs font-medium text-primary transition-colors hover:bg-primary/10"
+              >
+                <IdCard className="h-3.5 w-3.5" aria-hidden="true" />
+                {tr('viewPassport')}
+              </button>
+            )}
+          </div>
         )}
       </CardContent>
     </Card>

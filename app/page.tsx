@@ -40,6 +40,7 @@ import { recordVisit, awardPoints, advanceChallenge, type Engagement } from '@/l
 import { EngagementHub } from '@/components/engagement-hub'
 import { SmartMatch } from '@/components/smart-match'
 import { ImpactPassport } from '@/components/impact-passport'
+import { Leaderboard } from '@/components/leaderboard'
 import { impactScore, tierFor, tierColor } from '@/lib/impact'
 import {
   getProjects, getPlatformStats, logEvent, incrementView, toggleLike, toggleFollow,
@@ -86,6 +87,7 @@ function EtaApp() {
   const [showCompare, setShowCompare] = useState(false)
   const [showSmartMatch, setShowSmartMatch] = useState(false)
   const [showPassport, setShowPassport] = useState(false)
+  const [showLeaderboard, setShowLeaderboard] = useState(false)
 
   const [projects, setProjects] = useState<Project[]>([])
   const [stats, setStats] = useState<PlatformStats | null>(null)
@@ -145,12 +147,12 @@ function EtaApp() {
   backState.current = {
     overlayOpen:
       selectedProject !== null || selectedAuthor !== null || showAdmin || showUpload || showTeamWorkspace ||
-      showMarketing || showOnboarding || filtersOpen || showSettings || showImpact || showCompare || showSmartMatch || showPassport,
+      showMarketing || showOnboarding || filtersOpen || showSettings || showImpact || showCompare || showSmartMatch || showPassport || showLeaderboard,
     closeAll: () => {
       setSelectedProject(null); setSelectedAuthor(null); setShowAdmin(false); setShowUpload(false)
       setShowTeamWorkspace(false); setShowMarketing(false); setShowOnboarding(false)
       setFiltersOpen(false); setShowSettings(false); setShowImpact(false); setShowCompare(false)
-      setShowSmartMatch(false); setShowPassport(false)
+      setShowSmartMatch(false); setShowPassport(false); setShowLeaderboard(false)
     },
     tab: activeTab,
   }
@@ -480,7 +482,7 @@ function EtaApp() {
         </button>
 
         {/* Momentum / retention */}
-        {engagement && <EngagementHub engagement={engagement} tr={tr} onOpenPassport={() => setShowPassport(true)} />}
+        {engagement && <EngagementHub engagement={engagement} tr={tr} onOpenPassport={() => setShowPassport(true)} onOpenLeaderboard={() => setShowLeaderboard(true)} />}
 
         <div className="relative grid grid-cols-2 gap-3">
           <StatCard icon={<Eye className="h-3.5 w-3.5 text-accent" />} label={tr('totalViews')} value={(stats?.totalViews ?? 0).toLocaleString()} tone="accent" />
@@ -724,6 +726,15 @@ function EtaApp() {
         username={pi.profile?.username ?? ''}
         tr={tr}
         onShared={() => { setEngagement(awardPoints('share')); toast({ title: tr('passportCopied') }) }}
+      />
+
+      <Leaderboard
+        open={showLeaderboard}
+        onOpenChange={setShowLeaderboard}
+        projects={projects}
+        language={language}
+        tr={tr}
+        onOpenProject={openVideo}
       />
 
       {/* Floating compare bar */}

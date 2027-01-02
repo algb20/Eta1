@@ -234,6 +234,11 @@ export const dictionary = {
     discoveredLabel: "Discovered",
     sharedLabel: "Shared",
     passportCopied: "Passport link copied — share it!",
+    leaderboard: "Leaderboard",
+    leaderboardDesc: "The top innovations and builders on Eta.",
+    topBuilders: "Top Builders",
+    viewLeaderboard: "Leaderboard",
+    leaderboardNote: "Ranked transparently from public impact & engagement.",
   },
   ar: {
     tagline: "مركز ابتكارات Pi",
@@ -452,6 +457,11 @@ export const dictionary = {
     discoveredLabel: "اكتُشِفت",
     sharedLabel: "مشاركات",
     passportCopied: "تم نسخ رابط الجواز — شاركه!",
+    leaderboard: "لوحة المتصدّرين",
+    leaderboardDesc: "أبرز الابتكارات والمبتكرين على Eta.",
+    topBuilders: "أبرز المبتكرين",
+    viewLeaderboard: "المتصدّرون",
+    leaderboardNote: "ترتيب شفّاف من الأثر والتفاعل العام.",
   },
 } as const
 
