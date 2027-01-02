@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="260" viewBox="0 0 880 260" role="img" aria-label="Eta — Pi Innovation Hub">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="880" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6D4DE0"/>
+      <stop offset="1" stop-color="#14C8A6"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(20,20) scale(0.4297)">
+    <rect width="512" height="512" rx="116" fill="url(#g)"/>
+    <path d="M176 324 V177 Q176 132 221 132 H291 Q336 132 336 177 V382"
+          fill="none" stroke="#ffffff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="280" y="158" font-family="Geist, Inter, Helvetica, Arial, sans-serif" font-size="140" font-weight="800" fill="url(#g)" letter-spacing="-4">Eta</text>
+  <text x="284" y="212" font-family="Geist, Inter, Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#7C8598" letter-spacing="1">Pi Innovation Hub</text>
+</svg>

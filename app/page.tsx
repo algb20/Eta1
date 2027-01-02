@@ -341,9 +341,8 @@ function EtaApp() {
       <header className="sticky top-0 z-50 border-b border-border bg-background/98 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60 shadow-sm">
         <div className="flex items-center justify-between px-4 py-3.5">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-primary shadow-lg">
-              <Leaf className="h-5 w-5 text-primary-foreground" />
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/icon.svg" alt="Eta" width={36} height={36} className="h-9 w-9 shrink-0 rounded-xl shadow-lg" />
             <div>
               <h1 className="text-xl font-bold text-foreground leading-none">Eta</h1>
               <p className="text-[10px] text-muted-foreground leading-none mt-0.5">{tr('tagline')}</p>
