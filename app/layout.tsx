@@ -9,6 +9,7 @@ const appName = APP_CONFIG.NAME;
 const appDescription = APP_CONFIG.DESCRIPTION;
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://eta-app.vercel.app"),
   title: `${appName} — Pi Innovation Hub`,
   description: appDescription,
   applicationName: appName,
@@ -22,13 +23,19 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   openGraph: {
     type: "website",
+    url: "/",
+    siteName: appName,
     title: `${appName} — Pi Innovation Hub`,
     description: appDescription,
+    images: [
+      { url: "/og.png", width: 1200, height: 630, alt: `${appName} — Pi Innovation Hub` },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${appName} — Pi Innovation Hub`,
     description: appDescription,
+    images: ["/og.png"],
   },
   generator: "Eta",
 };
